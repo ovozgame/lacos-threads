@@ -2,7 +2,7 @@
 
 - data/ (antrian, interaksi, tanggapan, titipan) dan pengaturan.json ikut git; satu file per item supaya jarang bentrok.
 - Token Threads tidak pernah disimpan polos di git: cloud/token.enc dienkripsi (AES-256, openssl) dengan kunci
-  LACOS_KUNCI (secret GitHub) / rahasia/kunci-cloud.txt (laptop).
+  rahasia/kunci-cloud.txt (laptop; di cloud ditulis rutin di awal) atau env LACOS_KUNCI.
 """
 import json
 import os
@@ -22,7 +22,8 @@ _kunci_git = threading.Lock()
 
 
 def di_cloud():
-    return os.environ.get("LACOS_DI_CLOUD") == "1"
+    """Rutin cloud: env LACOS_DI_CLOUD=1, atau file rahasia/di-cloud yang ditulis rutin di awal (git-ignored)."""
+    return os.environ.get("LACOS_DI_CLOUD") == "1" or (D_RAHASIA / "di-cloud").exists()
 
 
 def aktif():
